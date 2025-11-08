@@ -1,0 +1,129 @@
+/* ============================= */
+/* Profile Page Global Styles    */
+/* ============================= */
+.profile-page-container {
+  width: 90%; /* ekranın %90'ı kadar genişlik */
+  max-width: 1200px; /* navbar ile uyumlu max genişlik */
+  margin: 50px auto; /* ortalamak için */
+  padding: 2rem;
+  background: rgba(0, 123, 255, 0.05); /* hafif mavi arka plan */
+  border-radius: 15px;
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+  text-align: center;
+  font-family: "Poppins", "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+  color: #007bff;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.profile-page-container:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 12px 35px rgba(0, 123, 255, 0.3);
+}
+
+.profile-page-container h2 {
+  font-size: 2rem;
+  margin-bottom: 1.5rem;
+  color: #007bff;
+  text-shadow: 0 0 8px rgba(0, 123, 255, 0.5);
+}
+
+.profile-page-container p {
+  font-size: 1.1rem;
+  margin-bottom: 1rem;
+  color: #333;
+}
+
+.profile-page-container button {
+  margin-top: 1.5rem;
+  padding: 0.8rem 1.5rem;
+  font-size: 1rem;
+  font-weight: 600;
+  border: none;
+  border-radius: 10px;
+  background: linear-gradient(90deg, #007bff, #00e5ff);
+  color: #fff;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 15px rgba(0, 123, 255, 0.3);
+}
+
+.profile-page-container button:hover {
+  background: linear-gradient(90deg, #00e5ff, #007bff);
+  transform: translateY(-3px);
+  box-shadow: 0 6px 20px rgba(0, 123, 255, 0.4);
+}
+
+/* ============================= */
+/* Responsive Tasarım            */
+/* ============================= */
+/* Desktop (default) */
+.profile-page-container {
+  width: 400px;
+  max-width: 90%;
+  padding: 2rem;
+  margin: 2rem auto; /* yatay ortalama + üstten boşluk */
+  box-sizing: border-box;
+}
+
+.profile-page-container h2 {
+  font-size: 2rem;
+  text-align: center;
+}
+
+.profile-page-container p {
+  font-size: 1rem;
+}
+
+.profile-page-container button {
+  width: 100%;
+  padding: 0.8rem;
+  font-size: 1rem;
+  box-sizing: border-box;
+  margin-top: 1rem;
+}
+
+/* Tablet uyumu */
+@media (max-width: 1024px) {
+  .profile-page-container {
+    max-width: 360px;
+    padding: 2rem;
+    margin: 1rem auto;
+  }
+
+  .profile-page-container h2 {
+    font-size: 1.75rem;
+  }
+
+  .profile-page-container p {
+    font-size: 0.95rem;
+  }
+
+  .profile-page-container button {
+    width: 100%;
+    font-size: 0.95rem;
+    padding: 0.85rem;
+  }
+}
+
+/* Küçük telefonlar */
+@media (max-width: 500px) {
+  .profile-page-container {
+    max-width: 300px;
+    width: 90%;
+    padding: 1.5rem;
+    margin: 0 auto; /* yatay ortalama */
+  }
+
+  .profile-page-container h2 {
+    font-size: 1.5rem;
+  }
+
+  .profile-page-container p {
+    font-size: 0.85rem;
+  }
+
+  .profile-page-container button {
+    font-size: 0.85rem;
+    padding: 0.7rem;
+  }
+}

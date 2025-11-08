@@ -1,0 +1,253 @@
+/* ============================= */
+/* Registration Page Stil Ayarları */
+/* ============================= */
+
+.auth-container {
+  position: relative;
+  z-index: 1;
+  background: linear-gradient(
+    145deg,
+    rgba(255, 0, 128, 0.15),
+    rgba(0, 238, 255, 0.15)
+  );
+  backdrop-filter: blur(14px);
+  width: 100%;
+  max-width: 400px;
+  padding: 2.5rem;
+  border-radius: 20px;
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.25);
+  animation: fadeIn 0.8s ease, floatUp 0.8s ease;
+  transition: transform 0.4s ease, box-shadow 0.4s ease;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  margin: 2rem auto;
+}
+
+.auth-container:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 15px 50px rgba(255, 0, 128, 0.4);
+}
+
+.auth-container::before {
+  content: "";
+  position: absolute;
+  inset: -3px;
+  border-radius: 22px;
+  padding: 3px;
+  background: conic-gradient(
+    from 0deg,
+    #ff0080,
+    #ff8c00,
+    #40e0d0,
+    #007bff,
+    #ff0080
+  );
+  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  animation: spin 6s linear infinite;
+  opacity: 0;
+  transition: opacity 0.5s ease;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.auth-container:hover::before {
+  opacity: 1;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes floatUp {
+  from {
+    transform: translateY(20px);
+  }
+  to {
+    transform: translateY(0);
+  }
+}
+
+.auth-container h2 {
+  text-align: center;
+  color: #07d3ed;
+  font-size: 1.9rem;
+  font-weight: 600;
+  margin-bottom: 1.5rem;
+  letter-spacing: 0.5px;
+  text-shadow: 0 0 10px rgba(0, 255, 255, 0.6);
+  animation: glowText 2s ease-in-out infinite alternate;
+  position: relative;
+  z-index: 2;
+}
+
+@keyframes glowText {
+  from {
+    text-shadow: 0 0 20px #ff2a00;
+  }
+  to {
+    text-shadow: 0 0 20px #ff4dff;
+  }
+}
+
+.form-group {
+  margin-bottom: 1.2rem;
+  position: relative;
+  z-index: 2;
+}
+
+label {
+  display: block;
+  color: #07d3ed;
+  font-weight: 500;
+  margin-bottom: 0.4rem;
+}
+
+input,
+select {
+  width: 100%;
+  padding: 0.8rem;
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  border-radius: 10px;
+  font-size: 1rem;
+  color: #07d3ed;
+  transition: all 0.3s ease;
+}
+
+input::placeholder {
+  color: rgba(7, 211, 237, 0.7);
+}
+
+input:focus,
+select:focus {
+  border-color: #00e5ff;
+  box-shadow: 0 0 10px #00e5ff;
+  outline: none;
+  background: rgba(255, 255, 255, 0.15);
+}
+
+button {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  padding: 0.9rem;
+  margin-top: 0.5rem;
+  border: none;
+  border-radius: 10px;
+  font-size: 1rem;
+  font-weight: 600;
+  color: #fff;
+  cursor: pointer;
+  background: linear-gradient(90deg, #007bff, #00e5ff);
+  transition: all 0.4s ease;
+  box-shadow: 0 3px 10px rgba(0, 255, 255, 0.3);
+}
+
+button:hover {
+  background: linear-gradient(90deg, #00e5ff, #007bff);
+  transform: translateY(-3px);
+  box-shadow: 0 6px 20px rgba(0, 255, 255, 0.6);
+}
+
+button::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(
+    circle at 10% 50%,
+    rgba(255, 255, 255, 0.2),
+    transparent 40%
+  );
+  opacity: 0;
+  transition: opacity 0.5s ease;
+}
+
+button:hover::after {
+  opacity: 1;
+}
+
+/* Desktop (default) */
+.auth-container {
+  width: 400px;
+  max-width: 90%;
+  padding: 2rem;
+  margin: 2rem auto; /* yatayda ortala, üstten boşluk */
+  box-sizing: border-box;
+}
+
+.auth-container h2 {
+  font-size: 2rem;
+  text-align: center;
+}
+
+input,
+select,
+button {
+  width: 100%;
+  padding: 0.8rem;
+  font-size: 1rem;
+  box-sizing: border-box;
+  margin-bottom: 1rem; /* alt boşluk */
+}
+
+/* Tablet uyumu */
+@media (max-width: 1024px) {
+  .auth-container {
+    max-width: 360px;
+    padding: 2rem;
+    margin: 1rem auto;
+  }
+
+  .auth-container h2 {
+    font-size: 1.75rem;
+  }
+
+  input,
+  select {
+    padding: 0.75rem;
+    font-size: 0.95rem;
+  }
+
+  button {
+    padding: 0.85rem;
+    font-size: 0.95rem;
+  }
+}
+
+/* Küçük telefonlar */
+@media (max-width: 500px) {
+  .auth-container {
+    max-width: 300px;
+    width: 90%;
+    padding: 1.5rem;
+    margin: 0 auto; /* yatay ortalama */
+  }
+
+  .auth-container h2 {
+    font-size: 1.5rem;
+  }
+
+  input,
+  select {
+    padding: 0.6rem;
+    font-size: 0.85rem;
+  }
+
+  button {
+    padding: 0.7rem;
+    font-size: 0.85rem;
+  }
+}
